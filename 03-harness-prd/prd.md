@@ -1,68 +1,191 @@
-# AI PRD · Juno
+# AI PRD: Juno PM Sprint Intelligence Hub
 
-> Module 3 · Write an AI PRD Engineers Can Build from. The AI product requirements doc specifying all six harness surfaces, built with the **M3 · AI PRD Builder** (archetype and starting settings from the **M3 · Harness Architecture Decider**). Paste the tool's markdown over this file.
+## Problem Narrative
 
-## Problem & user
+As a Senior Product Manager overseeing multiple Agile squads, I cannot attend every stand-up, backlog refinement, risk review, or delivery discussion. Critical information is distributed across Jira and Microsoft Teams, making it difficult to understand how sprint-level changes impact roadmap commitments and PI objectives.
 
-_The user problem and who has it._
+I often rely on Scrum Masters, Product Owners, and Delivery Leads to explain what changed during the sprint, which features are at risk, and whether new defects, dependencies, spikes, or scope changes could affect roadmap delivery.
 
-_____
+Juno PM Sprint Intelligence Hub addresses this visibility gap by continuously synthesizing squad activity into actionable roadmap intelligence, allowing Product Managers to understand sprint health, delivery risks, and PI commitment impact without manually gathering information across teams.
 
-## The harness
+---
 
-| Surface | Specification |
-|---|---|
-| 01 Context | _what Juno gets to see_ |
-| 02 Tools | _the verb list_ |
-| 03 Loop | _turn ceiling and escalation_ |
-| 04 Memory | _what persists, at what scope_ |
-| 05 Permissions | _read … · draft … · write … · send …_ |
-| 06 Verification | _the check before output ships_ |
+## Problem & User
 
-## 01 Context · Data Requirements
+### Problem
 
-- **Required sources:** _name actual systems and documents, not "internal docs."_
-- **Deliberate exclusions:** _what you left out, and why._
-- **SLA of truth:** _how fast a change in a source becomes a change in the answer._
-- **When a source is unreachable:** _fail loudly, or degrade how?_
+Senior Product Managers oversee multiple Agile squads but cannot attend every stand-up, backlog refinement, risk review, or dependency discussion.
 
-## 02 Tools · System Capabilities
+Critical information such as stories, defects, spikes, risks, dependencies, and delivery concerns are distributed across Jira and Microsoft Teams.
 
-- **The verb list:** _every function Juno may call, with its side-effect class (read / draft / write / send)._
-- **Deliberate omissions:** _the tools you did not build, and why. Name at least one._
+As a result, Product Managers frequently depend on Scrum Masters, Product Owners, and Delivery Leads to understand what changed during a sprint and how those changes impact roadmap commitments and Program Increment (PI) objectives.
 
-## 03 Loop · AI Costs & Latency
+### User
 
-- **Turn ceiling:** _e.g. 5 turns per request._
-- **Escalation trigger:** _what makes it stop and hand back to a human._
-- **Latency and cost target:** _e.g. p95 under 8s, under $0.12 per task._
+Senior Product Manager managing multiple Agile delivery squads.
 
-## 04 Memory · Data Requirements
+### Boring Killer
 
-- **What persists, at what scope:** _turn, session, user, or team._
-- **Expiry:** _TTL per fact._
-- **Write rules:** _who outranks the model when a human disagrees._
+Juno automatically synthesizes sprint activity across squads and translates delivery-level changes into roadmap and PI-level impact analysis.
 
-## 05 Permissions · AI Risks & Mitigations
+---
 
-| Side-effect class | Tier |
-|---|---|
-| read | _auto / confirm / blocked_ |
-| draft | _auto / confirm / blocked_ |
-| write | _auto / confirm / blocked_ |
-| send | _auto / confirm / blocked_ |
+## Archetype
 
-**Justification:** _blast radius and recoverability for each non-obvious tier._
+### Tool-Using Copilot
 
-## 06 Verification · AI Testing & Measurement
+Juno uses multiple read-only data sources and analytical tools to generate insights for Product Managers while keeping decision-making under human control.
 
-- **The check before output ships:** _what is checked, against what bar._
-- **Failure behaviour:** _what happens when the check fails. Silently dropping the output is never the answer._
+---
 
-## Eval plan
+## Context
 
-_Stub. Module 5 fills this in: the human eval rubric in `05-evals/human-rubric.md`, with its pass bar._
+Juno has access to:
 
-## Out of scope
+- Jira Stories
+- Jira Tasks
+- Jira Defects
+- Jira Spikes
+- Jira Risks
+- Jira Dependencies
+- Sprint information
+- Feature hierarchy
+- Product roadmap mappings
+- PI objectives and commitments
+- Microsoft Teams delivery discussions
+- Historical sprint data
 
-_Any capability not in the verb list, and any action tiered `blocked`. Both are decisions on the record, not omissions._
+Juno uses this context to determine how squad-level changes affect feature delivery, roadmap milestones, and PI commitments.
+
+---
+
+## Tools
+
+| Tool | Type | Purpose |
+|--------|--------|--------|
+| Jira Search | Read | Retrieve stories, defects, spikes, risks, dependencies, and sprint information |
+| Feature Mapper | Read | Connect work items to roadmap features |
+| Sprint Analyzer | Read | Detect significant sprint changes |
+| Teams Summarizer | Read | Summarize delivery discussions and escalation threads |
+| Impact Scoring Engine | Draft | Calculate roadmap and PI impact scores |
+| PM Brief Generator | Draft | Generate sprint intelligence summaries |
+
+Juno does not have write or send capabilities.
+
+---
+
+## Permissions
+
+### Automatic
+
+Juno may:
+
+- Read Jira work items
+- Read approved Teams channels
+- Analyze sprint activity
+- Generate sprint summaries
+- Calculate impact scores
+- Draft recommendations
+
+### Human Approval Required
+
+Juno must request human review before:
+
+- Prioritization recommendations
+- Roadmap changes
+- PI commitment adjustments
+- Customer communications
+- Resource allocation recommendations
+
+### Prohibited
+
+Juno may never:
+
+- Modify Jira data
+- Change sprint commitments
+- Reprioritize roadmap items
+- Edit PI objectives
+- Send communications on behalf of users
+
+---
+
+## Loop
+
+### Turn Ceiling
+
+Maximum: 2 analysis passes
+
+#### Pass 1
+
+- Review Jira and Teams signals
+- Map work items to features
+- Calculate impact
+
+#### Pass 2
+
+- Reassess findings with low confidence
+- Resolve conflicting evidence
+
+#### Stop Conditions
+
+Stop immediately when:
+
+- Confidence remains Low after second pass
+- Required evidence is missing
+- Feature mapping cannot be confirmed
+
+### Human Handoff
+
+Escalate to Product Manager when:
+
+- Sources conflict
+- Impact cannot be determined
+- Roadmap implications are uncertain
+- Multiple interpretations exist
+
+---
+
+## Memory
+
+Juno stores:
+
+- Historical impact assessments
+- Feature-to-roadmap mappings
+- Squad ownership information
+- PI objective mappings
+- Known recurring risks
+
+Juno does not store:
+
+- Personal employee information
+- Unrelated Teams conversations
+
+---
+
+## Verification
+
+Before output is presented:
+
+1. Every critical finding must reference supporting Jira or Teams evidence.
+2. Every roadmap impact score must include rationale.
+3. Every PI risk must map to a documented dependency, defect, risk, or sprint change.
+4. Every insight must receive a confidence score.
+
+### Verification Failure
+
+If verification fails:
+
+- Mark finding as "Needs Human Review"
+- Lower confidence rating
+- Exclude unsupported conclusions
+- Display missing evidence
+
+---
+
+## Success Criteria
+
+- PM spends less time gathering sprint information.
+- PM can identify roadmap risks faster.
+- PM can understand PI commitment risk without attending every squad discussion.
+- Sprint changes are traceable to roadmap impact.
+- All major findings include supporting evidence.
